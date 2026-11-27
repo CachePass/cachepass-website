@@ -8,8 +8,8 @@ export interface DocEntry {
 export interface DocGroup {
 	id: string;
 	title: string;
-	/** Repository name, or undefined for cross-cutting design documents. */
-	repository?: string;
+	/** Repository that holds these files. */
+	repository: string;
 	intro: string;
 	entries: readonly DocEntry[];
 }
@@ -18,29 +18,30 @@ export const docGroups: readonly DocGroup[] = [
 	{
 		id: 'design',
 		title: 'Design documents',
+		repository: 'cachepass-docs',
 		intro:
-			'Cross-cutting documents shared by all three repositories. They are normative: the code is expected to match them.',
+			'Cross-cutting documents covering the backend, web app and website. They are normative: the code is expected to match them.',
 		entries: [
 			{
-				path: 'ARCHITECTURE.md',
+				path: 'docs/ARCHITECTURE.md',
 				title: 'Architecture',
 				summary:
 					'The three repositories, runtime topology, request flows, backend and web app structure, and the data model.'
 			},
 			{
-				path: 'CRYPTOGRAPHY.md',
+				path: 'docs/CRYPTOGRAPHY.md',
 				title: 'Cryptography specification',
 				summary:
 					'Primitives, key hierarchy, KDF bounds, envelope format, associated data, padding, key lifecycle and test vectors.'
 			},
 			{
-				path: 'THREAT_MODEL.md',
+				path: 'docs/THREAT_MODEL.md',
 				title: 'Threat model',
 				summary:
 					'Assets, threat actors, trust boundaries, STRIDE mitigations and the residual risks CachePass accepts.'
 			},
 			{
-				path: 'SECURITY.md',
+				path: 'docs/SECURITY.md',
 				title: 'Security policy',
 				summary:
 					'Project status, how to report a vulnerability privately, security assumptions and rules for contributors.'
@@ -112,3 +113,18 @@ export const docGroups: readonly DocGroup[] = [
 		]
 	}
 ];
+
+/**
+ * Link to a file or directory on the source host, built from the configured
+ * organisation URL (PUBLIC_REPOSITORY_URL). Returns undefined when it is unset,
+ * so no address is ever guessed. Paths ending in "/" are directories.
+ */
+export function docUrl(
+	repositoryUrl: string | undefined,
+	repository: string,
+	path: string
+): string | undefined {
+	if (!repositoryUrl) return undefined;
+	const kind = path.endsWith('/') ? 'tree' : 'blob';
+	return `${repositoryUrl}/${repository}/${kind}/main/${path.replace(/\/$/, '')}`;
+}
