@@ -1,0 +1,4 @@
+# CachePass website: everything may be crawled.
+# The sitemap is served at /sitemap.xml (absolute URLs come from PUBLIC_SITE_URL).
+User-agent: *
+Allow: /
