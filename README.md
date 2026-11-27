@@ -8,6 +8,9 @@ This repository is independent: it does not depend on `cachepass-webapp` or
 `cachepass-backend` at build time or at runtime. It only links to them, and only when their
 URLs are configured.
 
+> The official source lives at **https://github.com/CachePass** — set
+> `PUBLIC_REPOSITORY_URL=https://github.com/CachePass` when building the public site.
+
 ## Stack
 
 - [SvelteKit 3](https://svelte.dev/docs/kit) + Svelte 5 (runes) + TypeScript, fully prerendered
@@ -48,11 +51,11 @@ variables, declared and validated in `src/env.ts` (SvelteKit 3's `defineEnvVars`
 from `$app/env/public` in `src/lib/config.ts`. Copy `.env.example` to `.env`, or set them in
 your host's build settings.
 
-| Variable                | Used for                                          | When unset                                                              |
-| ----------------------- | ------------------------------------------------- | ----------------------------------------------------------------------- |
-| `PUBLIC_SITE_URL`       | Canonical URLs, `og:url`, `og:image`, sitemap.xml | No canonical/OG URL tags; sitemap falls back to `http://localhost:4173` |
-| `PUBLIC_REPOSITORY_URL` | "Source code" links                               | Replaced by the text "Repository link coming soon"                      |
-| `PUBLIC_WEBAPP_URL`     | "Open web app" buttons                            | Hidden                                                                  |
+| Variable                | Used for                                                              | When unset                                                                  |
+| ----------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `PUBLIC_SITE_URL`       | Canonical URLs, `og:url`, `og:image`, sitemap.xml                     | No canonical/OG URL tags; sitemap falls back to `http://localhost:4173`     |
+| `PUBLIC_REPOSITORY_URL` | "Source code" links and the `git clone` commands (`<url>/<repo>.git`) | Replaced by the text "Repository link coming soon" / placeholder clone URLs |
+| `PUBLIC_WEBAPP_URL`     | "Open web app" buttons                                                | Hidden                                                                      |
 
 Values must be absolute `http(s)` URLs; anything else fails the build. **Set
 `PUBLIC_SITE_URL` for every production build**, otherwise the sitemap points at localhost and

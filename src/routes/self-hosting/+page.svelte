@@ -169,7 +169,10 @@
 			</p>
 		</div>
 		<div class="min-w-0">
-			<CodeBlock lines={installCommands} title="Deploy · run on your server" />
+			<CodeBlock
+				lines={installCommands(siteConfig.repositoryUrl)}
+				title="Deploy · run on your server"
+			/>
 			<p class="mt-3 text-xs text-muted-foreground">
 				Replace the placeholder repository URLs once the repositories are published.
 			</p>

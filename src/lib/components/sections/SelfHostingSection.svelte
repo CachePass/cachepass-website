@@ -5,6 +5,13 @@
 	import SectionHeading from '#lib/components/shared/SectionHeading.svelte';
 	import CodeBlock from '#lib/components/shared/CodeBlock.svelte';
 	import { installCommands, requirements } from '#lib/content/self-hosting.js';
+
+	interface Props {
+		/** Organisation URL hosting the repositories (from PUBLIC_REPOSITORY_URL). */
+		repositoryUrl: string | undefined;
+	}
+
+	let { repositoryUrl }: Props = $props();
 </script>
 
 <section aria-labelledby="selfhost-title" class="py-24 sm:py-32">
@@ -36,7 +43,7 @@
 			</a>
 		</div>
 		<div class="min-w-0">
-			<CodeBlock lines={installCommands} title="Deploy · cachepass-backend" />
+			<CodeBlock lines={installCommands(repositoryUrl)} title="Deploy · cachepass-backend" />
 			<p class="mt-3 text-xs text-muted-foreground">
 				Repository URLs are placeholders until the repositories are published.
 			</p>

@@ -3,19 +3,30 @@ export interface CommandLine {
 	comment?: string;
 }
 
-/** Keep in sync with the backend README. */
-export const installCommands: readonly CommandLine[] = [
-	{ command: 'git clone <backend-repository-url> cachepass-backend' },
-	{ command: 'git clone <webapp-repository-url> cachepass-webapp' },
-	{ command: 'cd cachepass-backend' },
-	{
-		command: 'cp .env.example .env',
-		comment:
-			'set CACHEPASS_DOMAIN, CACHEPASS_TLS, POSTGRES_PASSWORD, CACHEPASS_SECRET_KEY, CACHEPASS_SMTP_*'
-	},
-	{ command: 'docker build -t cachepass-webapp:local ../cachepass-webapp' },
-	{ command: 'docker compose up -d --build' }
-];
+/**
+ * Deployment commands (keep in sync with the backend README). Clone URLs are
+ * derived from PUBLIC_REPOSITORY_URL — the organisation page that hosts the
+ * `cachepass-backend` and `cachepass-webapp` repositories — and fall back to
+ * placeholders when it is unset, so no hosting URL is ever invented.
+ */
+export function installCommands(repositoryUrl: string | undefined): readonly CommandLine[] {
+	const clone = (repo: string) =>
+		repositoryUrl
+			? `git clone ${repositoryUrl}/${repo}.git`
+			: `git clone <${repo}-repository-url> ${repo}`;
+	return [
+		{ command: clone('cachepass-backend') },
+		{ command: clone('cachepass-webapp') },
+		{ command: 'cd cachepass-backend' },
+		{
+			command: 'cp .env.example .env',
+			comment:
+				'set CACHEPASS_DOMAIN, CACHEPASS_TLS, POSTGRES_PASSWORD, CACHEPASS_SECRET_KEY, CACHEPASS_SMTP_*'
+		},
+		{ command: 'docker build -t cachepass-webapp:local ../cachepass-webapp' },
+		{ command: 'docker compose up -d --build' }
+	];
+}
 
 export const requirements: readonly { title: string; body: string }[] = [
 	{

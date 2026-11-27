@@ -19,6 +19,6 @@
 <SecurityPhilosophySection />
 <FeaturesSection />
 <ArchitectureSection />
-<SelfHostingSection />
+<SelfHostingSection repositoryUrl={siteConfig.repositoryUrl} />
 <TechnologySection />
 <ContributeSection repositoryUrl={siteConfig.repositoryUrl} />
